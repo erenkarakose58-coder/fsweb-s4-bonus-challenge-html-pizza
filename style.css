@@ -1,97 +1,544 @@
+/* ---------- renkler ve genel ayarlar ---------- */
+
 :root {
-  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
-
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  -webkit-text-size-adjust: 100%;
+  --yellow: #fdc913;
+  --light-gray: #5f5f5f;
+  --dark-gray: #292929;
+  --red: #ce2829;
+  --beige: #faf7f2;
+  --footer-bg: #1a1a1a;
 }
 
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
+* {
+  box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
+  font-family: "Barlow", sans-serif;
+  color: var(--dark-gray);
+  background-color: var(--beige);
 }
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+h1,
+h2,
+h3,
+p {
+  margin: 0;
 }
 
-#app {
-  max-width: 1280px;
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+}
+
+/* içerik sayfanın ortasında 1072px genişlikte durur */
+.container {
+  max-width: 1120px;
   margin: 0 auto;
-  padding: 2rem;
+  padding: 0 24px;
+}
+
+
+/* ---------- butonlar ---------- */
+
+.btn {
+  display: inline-block;
+  border-radius: 50px;
+  font-weight: 600;
+}
+
+.btn-yellow {
+  padding: 17px 60px;
+  background-color: var(--yellow);
+  font-size: 18px;
+  line-height: 22px;
+}
+
+.btn-white {
+  padding: 15px 30px;
+  background-color: white;
+  color: var(--red);
+  font-size: 14px;
+  line-height: 18px;
+}
+
+
+/* ---------- hero ---------- */
+
+.hero {
+  height: 100vh;      /* açılışta ekranı kaplar */
+  min-height: 900px;  /* kısa ekranlarda yazı pizzanın üstüne binmesin */
+  padding: 57px 24px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: white;
+  background: var(--red) url("/assets/iteration-1/home-banner.png") center bottom / cover no-repeat;
+}
+
+.hero-logo {
+  width: 363px;
+  max-width: 100%;
+  margin-bottom: 56px;
+}
+
+.hero-slogan {
+  font-family: "Satisfy", cursive;
+  font-size: 32px;
+  line-height: 40px;
+  color: var(--yellow);
+}
+
+.hero-title {
+  max-width: 640px;
+  margin-bottom: 18px;
+  font-family: "Roboto Condensed", sans-serif;
+  font-weight: 300;
+  font-size: 88px;
+  line-height: 92px;
+}
+
+.hero .btn-yellow {
+  color: var(--dark-gray);
+}
+
+
+/* ---------- kategori menüsü ---------- */
+
+.category-nav {
+  background-color: white;
+}
+
+.category-nav ul {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 25px;
+  padding-bottom: 25px;
+}
+
+.category-nav a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+
+/* ---------- kampanya kartları ---------- */
+
+.cta {
+  margin-top: 67px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 220px 220px;
+  gap: 10px;
+}
+
+.cta-card {
+  padding: 0 33px;
+  border-radius: 12px;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  background-size: cover;
+  background-position: right center;
+  background-repeat: no-repeat;
+}
+
+.cta-card h2 {
+  margin-bottom: 30px;
+  font-size: 32px;
+  line-height: 44px;
+  font-weight: 600;
+}
+
+/* soldaki büyük kart iki satırı da kaplar */
+.cta-card-big {
+  grid-row: span 2;
+  padding: 42px 40px;
+  justify-content: flex-start;
+  background-color: var(--red);
+  background-image: url("/assets/iteration-2/cta/kart-1.png");
+}
+
+.cta-card-big h2 {
+  margin-bottom: 11px;
+  font-family: "Quattrocento", serif;
+  font-weight: 700;
+  font-size: 68px;
+  line-height: 73px;
+}
+
+.cta-card-big p {
+  margin-bottom: 26px;
+  font-size: 20px;
+  line-height: 24px;
+  font-weight: 600;
+}
+
+.cta-card-dark {
+  background-color: var(--dark-gray);
+  background-image: url("/assets/iteration-2/cta/kart-2.png");
+}
+
+.cta-card-light {
+  color: var(--dark-gray);
+  background-color: #ffeecc;
+  background-image: url("/assets/iteration-2/cta/kart-3.png");
+}
+
+.cta-card-light span {
+  color: var(--red);
+}
+
+
+/* ---------- menü bölümü ---------- */
+
+.menu {
+  padding-top: 62px;
+  padding-bottom: 71px;
   text-align: center;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.vanilla:hover {
-  filter: drop-shadow(0 0 2em #f7df1eaa);
+.menu-slogan {
+  font-family: "Satisfy", cursive;
+  font-size: 32px;
+  line-height: 40px;
+  color: var(--red);
 }
 
-.card {
-  padding: 2em;
+.menu-title {
+  margin: 10px 0 27px;
+  font-size: 42px;
+  line-height: 56px;
+  font-weight: 600;
 }
 
-.read-the-docs {
-  color: #888;
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 40px;
 }
 
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
+.pills a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
+  padding: 12px 24px 12px 14px;
+  border-radius: 50px;
+  background-color: white;
+  font-size: 18px;
   font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
+.pills a.active {
+  background-color: var(--dark-gray);
+  color: white;
+}
+
+.food-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 33px;
+}
+
+.food-card {
+  padding: 33px;
+  border-radius: 12px;
+  background-color: white;
+  text-align: left;
+}
+
+.food-card img {
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.food-card h3 {
+  margin-bottom: 12px;
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 600;
+}
+
+.food-info {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  color: var(--light-gray);
+}
+
+/* puan solda kalır, yorum sayısı ve fiyat sağa gider */
+.food-rating {
+  margin-right: auto;
+}
+
+.food-info strong {
+  margin-left: 50px;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--dark-gray);
+}
+
+
+/* ---------- footer ---------- */
+
+.footer {
+  background-color: var(--footer-bg);
+  color: white;
+  font-size: 18px;
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 358fr 365fr 349fr;
+  padding-top: 62px;
+  padding-bottom: 58px;
+}
+
+.footer-logo {
+  margin-bottom: 40px;
+}
+
+address {
+  font-style: normal;
+}
+
+.contact-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 22px;
+  line-height: 30px;
+}
+
+.footer-menu,
+.footer-insta {
+  padding-top: 68px;
+}
+
+.footer h3 {
+  font-size: 24px;
+  line-height: 28px;
+  font-weight: 500;
+}
+
+.footer-menu ul {
+  margin-top: 26px;
+}
+
+.footer-menu li {
+  line-height: 40px;
+}
+
+.insta-grid {
+  margin-top: 44px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 13px;
+}
+
+.insta-grid img {
+  width: 100%;
+}
+
+.footer-bottom {
+  border-top: 1px solid #333333;
+}
+
+.footer-bottom .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 34px;
+  padding-bottom: 34px;
+  font-size: 16px;
+}
+
+
+/* ---------- mobil ---------- */
+
+@media (max-width: 768px) {
+
+  /* mobil tasarımda içerik 422px genişlikte */
+  .container {
+    max-width: 470px;
   }
-  a:hover {
-    color: #747bff;
+
+  /* başlık dört satır olduğu için pizza görseli biraz aşağı kaydırılır */
+  .hero {
+    min-height: 1000px;
+    padding-top: 110px;
+    background-position: center top 100px;
   }
-  button {
-    background-color: #f9f9f9;
+
+  .hero-logo {
+    margin-bottom: 55px;
+  }
+
+  .hero-slogan {
+    display: none;
+  }
+
+  .hero-title {
+    max-width: 422px;
+    margin-bottom: 45px;
+    line-height: 90px;
+  }
+
+  /* kategoriler ikişerli dizilir */
+  .category-nav ul {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: center;
+    gap: 29px 50px;
+    padding-top: 41px;
+    padding-bottom: 41px;
+  }
+
+  /* kartlar alt alta */
+  .cta {
+    margin-top: 53px;
+    grid-template-columns: 1fr;
+    grid-template-rows: 338px 271px 271px;
+    gap: 18px;
+  }
+
+  .cta-card-big {
+    grid-row: auto;
+  }
+
+  /* dar kartta görsel yazının üstüne binmesin diye küçültülür */
+  .cta-card-dark {
+    background-size: 70% auto;
+  }
+
+  .cta-card-light {
+    background-size: 100% auto;
+    background-position: center bottom;
+    justify-content: flex-start;
+    padding-top: 30px;
+  }
+
+  .cta-card-light h2 {
+    margin-bottom: 20px;
+  }
+
+  .menu {
+    padding-top: 55px;
+  }
+
+  /* başlık mobilde üç satıra bölünür */
+  .menu-title span {
+    display: block;
+  }
+
+  .pills {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: space-between;
+    row-gap: 31px;
+    padding: 0 20px;
+  }
+
+  /* soldakiler sola, sağdakiler sağa yaslanır */
+  .pills li {
+    justify-self: start;
+  }
+
+  .pills li:nth-child(even) {
+    justify-self: end;
+  }
+
+  .food-list {
+    grid-template-columns: 1fr;
+    gap: 27px;
+  }
+
+  .food-card {
+    padding: 40px;
+  }
+
+  .footer-top {
+    grid-template-columns: 1fr;
+    padding-top: 80px;
+  }
+
+  .footer-menu,
+  .footer-insta {
+    padding-top: 60px;
+  }
+
+  .insta-grid {
+    max-width: 349px;
+  }
+}
+
+
+/* ---------- küçük telefonlar ---------- */
+
+@media (max-width: 480px) {
+  .hero {
+    min-height: 760px;
+    padding-top: 80px;
+    background-position: center top 60px;
+  }
+
+  .hero-logo {
+    width: 260px;
+    margin-bottom: 40px;
+  }
+
+  .hero-title {
+    margin-bottom: 32px;
+    font-size: 62px;
+    line-height: 64px;
+  }
+
+  .category-nav ul {
+    column-gap: 24px;
+  }
+
+  .cta-card-big h2 {
+    font-size: 56px;
+    line-height: 62px;
+  }
+
+  .menu-title {
+    font-size: 36px;
+    line-height: 48px;
+  }
+
+  .pills {
+    padding: 0;
+  }
+
+  .pills a {
+    gap: 8px;
+    padding: 8px 14px 8px 8px;
+    font-size: 16px;
+  }
+
+  .food-card {
+    padding: 28px;
   }
 }
